@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use ShireOS in research, please cite it as below."
+title: "ShireOS: open-source software for ShireEye fish-farm monitoring"
+version: 0.1.0
+date-released: 2026-12-21
+license: Apache-2.0
+repository-code: "https://github.com/thezhi/shireos"
+authors:
+  - name: "Qubix Robotics and ShireOS contributors"
+keywords:
+  - aquaculture
+  - water quality
+  - dissolved oxygen
+  - SMS alerts
+  - ROV

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shireos"
+version = "0.1.0"
+description = "ShireOS software for ShireEye fish-farm monitoring: ShireAlert, ShireView and the ShireBot topside."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [{name = "Qubix Robotics and ShireOS contributors"}]
+keywords = ["aquaculture", "water quality", "iot", "sms", "rov", "ardusub", "malawi"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "jinja2>=3.1",
+  "httpx>=0.26",
+]
+
+[project.optional-dependencies]
+bot = ["pymavlink>=2.4.40"]
+joystick = ["pygame>=2.5"]
+dev = ["pytest>=8", "ruff>=0.4", "pymavlink>=2.4.40"]
+
+[project.urls]
+Homepage = "https://github.com/thezhi/shireos"
+Issues = "https://github.com/thezhi/shireos/issues"
+
+[project.scripts]
+shireview = "shireview.cli:main"
+shirealert = "shirealert.cli:main"
+shirebot = "shirebot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shirealert = ["spec/*.json"]
+shireview = ["templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]

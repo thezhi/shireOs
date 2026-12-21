@@ -1,0 +1,10 @@
+{
+  "name": "shirecore",
+  "version": "0.1.0",
+  "description": "ShireOS core logic for the ShireNode water-quality station: calibration, ShireAlert rules, SMS commands and payloads. No hardware dependencies.",
+  "keywords": "aquaculture, water quality, dissolved oxygen, sms, shireeye",
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {"srcDir": "src", "includeDir": "src"}
+}

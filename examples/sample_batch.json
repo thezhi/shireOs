@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "device": "SE-N1-0007",
+  "fw": "0.1.0",
+  "readings": [
+    {"seq": 41, "ts": 1814387400, "do_mgl": 5.62, "temp_c": 27.4, "ph": 7.48, "level_cm": null, "batt_v": 3.98, "rssi": -81, "alerts": [], "faults": 0},
+    {"seq": 42, "ts": 1814388300, "do_mgl": 3.84, "temp_c": 28.04, "ph": 7.31, "level_cm": null, "batt_v": 3.97, "rssi": -79, "alerts": ["DO_LOW"], "faults": 0}
+  ]
+}

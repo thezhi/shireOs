@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    name: Shared alert spec
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Firmware tables match the spec
+        run: python3 tools/gen_firmware_tables.py --check
+
+  firmware-core:
+    name: ShireNode core tests (PC)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: make -C firmware/shirenode/test_host
+      - name: Tests with sanitizers
+        run: |
+          make -C firmware/shirenode/test_host clean
+          make -C firmware/shirenode/test_host CXXFLAGS="-std=c++17 -O1 -g -Wall -Wextra -Werror -Wno-unused-function -fsanitize=address,undefined -fno-sanitize-recover=all"
+
+  firmware-esp32:
+    name: ShireNode firmware build (ESP32)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/shirenode/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build
+        run: pio run -d firmware/shirenode
+      - name: Firmware size
+        run: pio run -d firmware/shirenode -t size
+
+  software:
+    name: Python (ShireAlert, ShireView, ShireBot)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e "software[dev]"
+      - name: Lint
+        working-directory: software
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+      - name: Tests
+        working-directory: software
+        run: pytest -v

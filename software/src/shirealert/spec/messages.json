@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "_comment": "SMS templates for ShireAlert. Placeholders: {site}, {value}, {unit}, {label}, {metric}, {hours}. OFFLINE and ONLINE are sent by ShireView only. Keep every message within 160 GSM-7 characters with a 20-character site name (checked by software/tests/test_messages.py). The Chichewa (ny) texts are drafts and must be reviewed by a native speaker before field use.",
+  "review_status": {
+    "en": "reviewed",
+    "ny": "draft - needs native speaker review"
+  },
+  "languages": {
+    "en": {
+      "DO_CRIT": "ShireAlert {site}: oxygen very low ({value} mg/L). Stop feeding now, add fresh water or aerate, and check the fish.",
+      "DO_LOW": "ShireAlert {site}: oxygen falling ({value} mg/L). Feed less today and watch the fish at dawn.",
+      "TEMP_HIGH": "ShireAlert {site}: water hot ({value} C). Feed less and add fresh water if you can.",
+      "TEMP_LOW": "ShireAlert {site}: water cold ({value} C). Fish eat less, so reduce feed.",
+      "PH_LOW": "ShireAlert {site}: water acidic (pH {value}). Check the water source and ask your extension officer about liming.",
+      "PH_HIGH": "ShireAlert {site}: pH high ({value}). Possible algae bloom. Add fresh water and check the fish.",
+      "LEVEL_LOW": "ShireAlert {site}: water level low ({value} cm). Check for leaks and refill.",
+      "LEVEL_HIGH": "ShireAlert {site}: water level high ({value} cm). Flood risk: check banks and outlet screens.",
+      "BATT_LOW": "ShireAlert {site}: station battery low ({value} V). Clean the solar panel or call ShireCare.",
+      "SENSOR_FAULT": "ShireAlert {site}: {metric} sensor fault. Call ShireCare to check the station.",
+      "CLEARED": "ShireAlert {site}: {label} back to normal ({value} {unit}).",
+      "OFFLINE": "ShireAlert {site}: no data from the station for {hours} h. Check power and signal, or call ShireCare.",
+      "ONLINE": "ShireAlert {site}: station back online."
+    },
+    "ny": {
+      "DO_CRIT": "ShireAlert {site}: mpweya m'madzi watsika kwambiri ({value} mg/L). Lekani kudyetsa, onjezani madzi abwino, yang'anani nsomba.",
+      "DO_LOW": "ShireAlert {site}: mpweya m'madzi ukutsika ({value} mg/L). Chepetsani chakudya lero, yang'anani nsomba m'mawa.",
+      "TEMP_HIGH": "ShireAlert {site}: madzi ndi otentha ({value} C). Chepetsani chakudya, onjezani madzi abwino.",
+      "TEMP_LOW": "ShireAlert {site}: madzi ndi ozizira ({value} C). Nsomba zimadya pang'ono, chepetsani chakudya.",
+      "PH_LOW": "ShireAlert {site}: madzi ali ndi asidi (pH {value}). Funsani mlangizi wanu za laimu.",
+      "PH_HIGH": "ShireAlert {site}: pH yakwera ({value}). Mwina ndere zachuluka. Onjezani madzi abwino.",
+      "LEVEL_LOW": "ShireAlert {site}: madzi atsika ({value} cm). Onani ngati akutayika, onjezani madzi.",
+      "LEVEL_HIGH": "ShireAlert {site}: madzi akwera ({value} cm). Chenjerani ndi kusefukira, onani magombe.",
+      "BATT_LOW": "ShireAlert {site}: batire ya station yatsika ({value} V). Pukutani solar kapena itanani ShireCare.",
+      "SENSOR_FAULT": "ShireAlert {site}: sensa ya {metric} ili ndi vuto. Itanani ShireCare.",
+      "CLEARED": "ShireAlert {site}: {label} zabwerera bwino ({value} {unit}).",
+      "OFFLINE": "ShireAlert {site}: station sinatumize uthenga kwa maola {hours}. Onani mphamvu ndi netiweki, kapena itanani ShireCare.",
+      "ONLINE": "ShireAlert {site}: station yayambanso kugwira ntchito."
+    }
+  }
+}

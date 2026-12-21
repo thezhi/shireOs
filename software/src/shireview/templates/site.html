@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ site.name }} - ShireView{% endblock %}
+{% block content %}
+<p><a href="/">&larr; All sites</a></p>
+<h1>{{ site.name }}</h1>
+<p class="muted">{{ site.district }} &middot; {{ site.kind }} &middot; last reading {{ summary.age }}
+  {% if summary.offline %}<span class="badge warning">offline</span>{% endif %}
+  {% for code in summary.alerts %}<span class="badge {{ 'critical' if code in ('DO_CRIT', 'LEVEL_HIGH') else 'warning' }}">{{ code }}</span>{% endfor %}
+  {% for f in summary.faults %}<span class="badge warning">{{ metrics[f].label_en }} sensor fault</span>{% endfor %}
+</p>
+
+<nav class="range">
+  Show: {% for d in (1, 7, 30) %}<a href="?days={{ d }}" {% if days == d %}class="on"{% endif %}>{{ d }} day{{ "s" if d > 1 }}</a> {% endfor %}
+  &middot; <a href="/sites/{{ site.slug }}/readings.csv?days={{ days }}">Download CSV</a>
+</nav>
+
+{% if not charts %}<p class="muted">No readings in this period.</p>{% endif %}
+<div class="charts">
+{% for c in charts %}
+  <section class="chart-card">
+    <h2>{{ c.metric.label_en }} {% if c.metric.unit %}<small>({{ c.metric.unit }})</small>{% endif %}</h2>
+    {{ c.svg }}
+  </section>
+{% endfor %}
+</div>
+
+<h2>Alert limits</h2>
+<table>
+  <thead><tr><th>Rule</th><th>Alert when</th><th>Severity</th></tr></thead>
+  <tbody>
+  {% for r in rules %}
+    <tr><td>{{ r.code }}</td>
+        <td>{% if limits[r.code] is none %}<span class="muted">off</span>{% else %}{{ metrics[r.metric].label_en }} {{ "below" if r.op == "lt" else "above" }} {{ limits[r.code] }} {{ metrics[r.metric].unit }}{% endif %}</td>
+        <td>{{ r.severity }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Alert history</h2>
+{% if not log %}<p class="muted">No alerts yet.</p>{% else %}
+<table>
+  <thead><tr><th>Time</th><th>Event</th><th>Message</th><th>Sent to</th></tr></thead>
+  <tbody>
+  {% for a in log %}
+    <tr class="{{ a.severity }}"><td>{{ fmt_time(a.ts) }}</td><td>{{ a.type }} {{ a.code or "" }}</td><td>{{ a.message }}</td><td>{{ a.recipients }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>Stations</h2>
+<table>
+  <thead><tr><th>ShireNode</th><th>Firmware</th><th>Last seen</th></tr></thead>
+  <tbody>
+  {% for d in devices %}
+    <tr><td>{{ d.id }}</td><td>{{ d.fw or "?" }}</td><td>{{ fmt_time(d.last_seen_at) if d.last_seen_at else "never" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

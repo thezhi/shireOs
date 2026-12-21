@@ -1,0 +1,13 @@
+ShireOS
+Copyright 2026 Qubix Robotics and ShireOS contributors
+
+This product includes software developed by Qubix Robotics, Blantyre and
+Lilongwe, Malawi, as part of the ShireEye fish-farm monitoring system.
+
+Firmware and software are licensed under the Apache License, Version 2.0
+(LICENSE). Hardware designs in hardware/ are licensed under CERN-OHL-W-2.0
+(LICENSES/CERN-OHL-W-2.0.txt). Documentation in docs/ is licensed under
+CC BY 4.0 (LICENSES/CC-BY-4.0.txt).
+
+The oxygen saturation equation follows Benson, B.B. and Krause, D. (1984),
+Limnology and Oceanography 29(3), as given in APHA Standard Methods 4500-O.

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "_comment": "Single source of truth for ShireEye alert rules. The ShireNode firmware table (firmware/shirenode/lib/shirecore/src/generated_tables.h) is generated from this file by tools/gen_firmware_tables.py. Default limits suit tilapia (Oreochromis spp.) in ponds and cages; agree site limits with each farmer and an aquaculture adviser.",
+  "metrics": {
+    "do_mgl":   {"label_en": "Oxygen",        "label_ny": "Mpweya",      "unit": "mg/L", "min": 0.0,  "max": 25.0,   "decimals": 1},
+    "temp_c":   {"label_en": "Temperature",   "label_ny": "Kutentha",    "unit": "C",    "min": -5.0, "max": 50.0,   "decimals": 1},
+    "ph":       {"label_en": "pH",            "label_ny": "pH",          "unit": "",     "min": 0.0,  "max": 14.0,   "decimals": 1},
+    "level_cm": {"label_en": "Water level",   "label_ny": "Madzi",       "unit": "cm",   "min": 0.0,  "max": 1000.0, "decimals": 0},
+    "batt_v":   {"label_en": "Battery",       "label_ny": "Batire",      "unit": "V",    "min": 2.5,  "max": 4.5,    "decimals": 2}
+  },
+  "rules": [
+    {"code": "DO_CRIT",    "metric": "do_mgl",   "op": "lt", "threshold": 3.0,  "hysteresis": 0.5, "confirm": 1, "severity": "critical", "repeat_minutes": 30,   "supersedes": "DO_LOW"},
+    {"code": "DO_LOW",     "metric": "do_mgl",   "op": "lt", "threshold": 4.0,  "hysteresis": 0.5, "confirm": 2, "severity": "warning",  "repeat_minutes": 240,  "supersedes": null},
+    {"code": "TEMP_HIGH",  "metric": "temp_c",   "op": "gt", "threshold": 32.0, "hysteresis": 1.0, "confirm": 2, "severity": "warning",  "repeat_minutes": 240,  "supersedes": null},
+    {"code": "TEMP_LOW",   "metric": "temp_c",   "op": "lt", "threshold": 20.0, "hysteresis": 1.0, "confirm": 3, "severity": "warning",  "repeat_minutes": 720,  "supersedes": null},
+    {"code": "PH_LOW",     "metric": "ph",       "op": "lt", "threshold": 6.5,  "hysteresis": 0.2, "confirm": 3, "severity": "warning",  "repeat_minutes": 720,  "supersedes": null},
+    {"code": "PH_HIGH",    "metric": "ph",       "op": "gt", "threshold": 9.0,  "hysteresis": 0.2, "confirm": 3, "severity": "warning",  "repeat_minutes": 720,  "supersedes": null},
+    {"code": "LEVEL_LOW",  "metric": "level_cm", "op": "lt", "threshold": null, "hysteresis": 5.0, "confirm": 3, "severity": "warning",  "repeat_minutes": 720,  "supersedes": null},
+    {"code": "LEVEL_HIGH", "metric": "level_cm", "op": "gt", "threshold": null, "hysteresis": 5.0, "confirm": 2, "severity": "critical", "repeat_minutes": 120,  "supersedes": null},
+    {"code": "BATT_LOW",   "metric": "batt_v",   "op": "lt", "threshold": 3.5,  "hysteresis": 0.1, "confirm": 3, "severity": "warning",  "repeat_minutes": 1440, "supersedes": null}
+  ]
+}

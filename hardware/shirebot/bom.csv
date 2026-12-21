@@ -1,0 +1,13 @@
+item,product,part,qty,est_usd_each,notes
+1,Thrusters,Brushless ROV thruster with ESC (Blue Robotics T200 + Basic ESC class),4,230,2 horizontal + 2 vertical; 6 for a vectored frame
+2,Flight controller,ArduSub-compatible controller (Pixhawk-class or Navigator HAT),1,120,Runs ArduSub
+3,Companion computer,Raspberry Pi 4 (2 GB),1,60,Streams ShireCam video and relays MAVLink
+4,ShireCam,Low-light USB H.264 camera,1,100,
+5,Enclosure,"4 inch watertight tube with end caps and penetrators",1,250,
+6,Depth sensor,Bar30-class pressure and temperature sensor,1,85,Gives depth hold and water temperature
+7,ShireTether,50 m neutrally buoyant tether (twisted pair),1,150,
+8,Tether interface,Powerline Ethernet adapter pair (Fathom-X class),1,300,One in the vehicle and one topside
+9,Lights,Subsea LED light,2,75,
+10,Battery,4S Li-ion 15 Ah ROV battery with enclosure,1,150,About 1.5 to 2 h of dives
+11,Frame,HDPE or 3D-printed frame and buoyancy foam,1,60,Made at Qubix
+12,Topside,Laptop (existing) and USB gamepad,1,25,

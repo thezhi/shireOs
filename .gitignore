@@ -1,0 +1,32 @@
+# Secrets: never commit station settings
+firmware/shirenode/include/node_settings.h
+.env
+*.env
+
+# Build output
+.pio/
+firmware/shirenode/test_host/shirecore_tests
+firmware/shirenode/test_host/shire_replay
+*.o
+build/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data
+*.sqlite3
+*.sqlite3-*
+*.jsonl
+!examples/*.jsonl
+
+# Editors
+.vscode/
+.idea/
+.DS_Store

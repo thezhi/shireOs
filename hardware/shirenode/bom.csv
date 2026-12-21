@@ -1,0 +1,14 @@
+item,product,part,qty,est_usd_each,notes
+1,ShireLink + logger,LilyGO T-SIM7600 (ESP32-WROVER + SIM7600 LTE Cat-1),1,60,Choose the regional variant that covers Malawi LTE bands; check pins against include/board.h
+2,ShireSense O2,DFRobot Gravity analog dissolved oxygen kit SEN0237 (galvanic probe + board),1,170,Spare membranes and electrolyte needed every 1 to 2 months
+3,ShireSense pH,DFRobot Gravity analog pH kit (industrial probe),1,45,Plus pH 4 and pH 7 buffer sachets
+4,ShireSense Temp,DS18B20 waterproof probe with 3 m cable,1,5,4.7 kOhm pull-up resistor
+5,ShireSense Level,JSN-SR04T waterproof ultrasonic sensor,1,10,Optional; ponds with level problems only. Echo through a 5 V to 3.3 V divider
+6,ShirePower panel,10 W 12 V solar panel,1,20,Clean monthly
+7,ShirePower battery,18650 Li-ion cells (3.6 V 3000 mAh) in a 2P holder,2,7,Protected cells only
+8,ShirePower charger,CN3791 MPPT solar Li-ion charger module,1,5,
+9,Probe power switch,Logic-level P-MOSFET high-side switch board,1,3,Switched by GPIO 18
+10,Enclosure,3D-printed PETG/ASA box with lid gasket,1,15,Printed at Qubix
+11,Glands and seals,PG7 cable glands and silicone,5,1,
+12,SIM card,Data + SMS SIM (Airtel Malawi or TNM),1,3,Plus a monthly bundle
+13,Mounting,Float or bracket and lock,1,10,Site-specific

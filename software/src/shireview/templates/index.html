@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sites</h1>
+{% if not sites %}
+  <p class="muted">No sites yet. Add one with <code>shireview add-site</code>, then register a ShireNode with <code>shireview add-device</code>.</p>
+{% endif %}
+<div class="cards">
+{% for s in sites %}
+  {% set level = "critical" if s.alerts and ("DO_CRIT" in s.alerts or "LEVEL_HIGH" in s.alerts) else ("warning" if s.alerts or s.faults or s.offline else "ok") %}
+  <a class="card {{ level }}" href="/sites/{{ s.slug }}">
+    <div class="card-head">
+      <strong>{{ s.name }}</strong>
+      <span class="badge {{ level }}">{% if s.offline %}offline{% elif s.alerts %}{{ s.alerts|join(", ") }}{% elif s.faults %}sensor fault{% else %}normal{% endif %}</span>
+    </div>
+    <div class="muted">{{ s.district or "&nbsp;"|safe }} &middot; {{ s.kind }} &middot; seen {{ s.age }}</div>
+    {% if s.latest %}
+    <dl class="values">
+      {% for key, m in metrics.items() %}{% if s.latest[key] is not none %}
+        <div><dt>{{ m.label_en }}</dt><dd>{{ "%.*f"|format(m.decimals, s.latest[key]) }} <small>{{ m.unit }}</small></dd></div>
+      {% endif %}{% endfor %}
+    </dl>
+    {% endif %}
+  </a>
+{% endfor %}
+</div>
+{% endblock %}
