@@ -6,6 +6,7 @@ Examples:
   shireview add-site --slug nsanje-c2 --name "Nsanje Cluster 2" --district Nsanje --kind pond
   shireview add-device --id SE-N1-0007 --site nsanje-c2
   shireview add-contact --site nsanje-c2 --phone 0888000111 --role watcher --lang en --name "Extension officer"
+  shireview remove-contact --site nsanje-c2 --phone 0888000111
   shireview set-limit --site nsanje-c2 --code LEVEL_LOW --value 60
   SHIREVIEW_ADMIN_PASSWORD=... shireview serve --port 8080
 """
@@ -62,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--role", choices=ROLES, default="watcher")
     p.add_argument("--name", default="")
 
+    p = sub.add_parser("remove-contact", help="delete a phone number from a site (on request or at handover)")
+    p.add_argument("--site", required=True)
+    p.add_argument("--phone", required=True)
+
     p = sub.add_parser("set-limit", help="change an alert limit for a site")
     p.add_argument("--site", required=True)
     p.add_argument("--code", required=True, choices=sorted(RULES_BY_CODE))
@@ -97,6 +102,9 @@ def _run(args) -> int:
     elif args.cmd == "add-contact":
         _db(args).add_contact(args.site, args.phone, args.lang, args.role, args.name)
         print("contact saved")
+    elif args.cmd == "remove-contact":
+        removed = _db(args).remove_contact(args.site, args.phone)
+        print("contact removed" if removed else "no such contact")
     elif args.cmd == "set-limit":
         value = None if args.value.lower() == "off" else float(args.value)
         _db(args).set_limit(args.site, args.code, value)

@@ -7,6 +7,7 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 ### Changed
 - Critical oxygen (DO_CRIT) now needs 2 readings in a row, so one probe glitch does not send farmers to the water. The station samples every 5 minutes while a breach waits for its confirming reading, so the delay stays at about 5 minutes.
 - The critical oxygen SMS is safe at any hour: after dark it tells farmers to wait for first light (English; Chichewa draft to be reviewed).
+- ShireView `remove-contact` command deletes a phone number from a site, on request or at handover.
 - Docs: offline storage is about a week, parts are mostly imported, spares guidance, NOTICE names Qubix Limited (trading as Qubix Robotics).
 
 ## [0.1.0] - 2026-12-21

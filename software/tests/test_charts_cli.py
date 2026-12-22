@@ -53,6 +53,11 @@ def test_shireview_cli_setup(tmp_path, capsys):
     assert (
         shireview_main(["--db", db, "set-limit", "--site", "lakeside", "--code", "LEVEL_HIGH", "--value", "off"]) == 0
     )
+    assert shireview_main(["--db", db, "add-contact", "--site", "lakeside", "--phone", "0888000222"]) == 0
+    site = Database(db).site("lakeside")
+    assert len(Database(db).contacts(site.id)) == 1
+    assert shireview_main(["--db", db, "remove-contact", "--site", "lakeside", "--phone", "+265888000222"]) == 0
+    assert Database(db).contacts(site.id) == []
     assert shireview_main(["--db", db, "add-site", "--slug", "lakeside", "--name", "Dup"]) != 0
 
 

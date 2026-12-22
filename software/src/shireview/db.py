@@ -238,6 +238,17 @@ class Database:
                 (site.id, name, normalize_phone(phone), lang, role),
             )
 
+    def remove_contact(self, site_slug: str, phone: str) -> bool:
+        """Delete one phone number from a site (on request or at handover). True if a row was removed."""
+        site = self.site(site_slug)
+        if site is None:
+            raise ValueError(f"no site {site_slug}")
+        with self.connect() as conn:
+            cur = conn.execute(
+                "DELETE FROM contacts WHERE site_id = ? AND phone = ?", (site.id, normalize_phone(phone))
+            )
+            return cur.rowcount > 0
+
     def contacts(self, site_id: int) -> list[sqlite3.Row]:
         with self.connect() as conn:
             return conn.execute("SELECT * FROM contacts WHERE site_id = ? ORDER BY role, name", (site_id,)).fetchall()
