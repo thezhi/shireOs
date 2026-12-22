@@ -8,7 +8,7 @@ A solar water-quality station that floats on a pond or hangs from a cage walkway
 
 ## Design rules
 
-* **Field-repairable.** Every part can be bought in Blantyre or Lilongwe, or printed at the makerspace.
+* **Field-repairable.** Most electronic parts and the probes are imported; the enclosure, mounts and brackets are printed or cut at the makerspace, and the station is assembled and repaired in Malawi. Keep spare probes and membranes in country.
 * **Probe supply switched off between readings.** This saves power and slows electrode wear.
 * **Above the flood line.** Mount the electronics box at least 50 cm above the highest water mark, with the probes on a cable.
-* **Theft-resistant.** Use a dull colour, a locked mount and farmer custody. Keep one spare station per cluster.
+* **Theft-resistant.** Use a dull colour, a locked mount and farmer custody. Keep at least one spare station and spare probe sets per deployment; add a spare per cluster as the network grows.

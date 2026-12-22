@@ -23,4 +23,4 @@ __all__ = [
     "sms_length",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

@@ -7,7 +7,7 @@
   },
   "languages": {
     "en": {
-      "DO_CRIT": "ShireAlert {site}: oxygen very low ({value} mg/L). Stop feeding now, add fresh water or aerate, and check the fish.",
+      "DO_CRIT": "ShireAlert {site}: oxygen very low ({value} mg/L). Stop feeding, aerate or add fresh water. After dark wait for first light.",
       "DO_LOW": "ShireAlert {site}: oxygen falling ({value} mg/L). Feed less today and watch the fish at dawn.",
       "TEMP_HIGH": "ShireAlert {site}: water hot ({value} C). Feed less and add fresh water if you can.",
       "TEMP_LOW": "ShireAlert {site}: water cold ({value} C). Fish eat less, so reduce feed.",
@@ -22,7 +22,7 @@
       "ONLINE": "ShireAlert {site}: station back online."
     },
     "ny": {
-      "DO_CRIT": "ShireAlert {site}: mpweya m'madzi watsika kwambiri ({value} mg/L). Lekani kudyetsa, onjezani madzi abwino, yang'anani nsomba.",
+      "DO_CRIT": "ShireAlert {site}: mpweya m'madzi watsika kwambiri ({value} mg/L). Lekani kudyetsa, onjezani madzi. Usiku dikirani m'bandakucha.",
       "DO_LOW": "ShireAlert {site}: mpweya m'madzi ukutsika ({value} mg/L). Chepetsani chakudya lero, yang'anani nsomba m'mawa.",
       "TEMP_HIGH": "ShireAlert {site}: madzi ndi otentha ({value} C). Chepetsani chakudya, onjezani madzi abwino.",
       "TEMP_LOW": "ShireAlert {site}: madzi ndi ozizira ({value} C). Nsomba zimadya pang'ono, chepetsani chakudya.",

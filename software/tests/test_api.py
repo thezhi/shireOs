@@ -85,7 +85,7 @@ def test_bad_payloads_rejected(env):
 
 def test_watchers_get_alerts_farmers_do_not_by_default(env):
     client, db, token, gateway = env
-    r = client.post("/api/v1/readings", json=batch(reading(1, do=2.4)), headers=auth(token))
+    r = client.post("/api/v1/readings", json=batch(reading(1, do=2.4), reading(2, do=2.4)), headers=auth(token))
     assert r.json()["alerts"] == ["DO_CRIT"]
     assert [to for to, _ in gateway.sent] == ["+265888000111"]
     assert "oxygen very low (2.4 mg/L)" in gateway.sent[0][1]

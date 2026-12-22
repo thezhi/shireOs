@@ -11,7 +11,7 @@ namespace {
 
 constexpr const char* kQueuePath = "/queue.jsonl";
 constexpr const char* kTempPath = "/queue.tmp";
-constexpr size_t kQueueMaxBytes = 96 * 1024;  // about a month of 15-minute readings
+constexpr size_t kQueueMaxBytes = 96 * 1024;  // about a week of 15-minute readings (each record is about 150 bytes)
 constexpr const char* kPrefsNamespace = "shireos";
 constexpr const char* kConfigKey = "cfg";
 

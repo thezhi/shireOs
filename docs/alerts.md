@@ -16,7 +16,7 @@ The defaults below suit tilapia in ponds and cages. Agree the limits for each si
 
 Behaviour, the same on the station and the server:
 
-* **Confirmation.** A warning needs 2 or 3 readings in a row, so one bad sample does not wake a farmer at night. Critical oxygen alerts at once.
+* **Confirmation.** A warning needs 2 or 3 readings in a row, so one bad sample does not wake a farmer at night. Critical oxygen needs 2 readings in a row (readings come every 5 minutes once oxygen is low), so a single probe glitch does not send farmers to the water. The critical text is written to be safe at any hour: after dark it tells farmers to wait for first light.
 * **Hysteresis.** An alert clears only when the value has moved back past the limit plus a margin, so it does not flicker on and off.
 * **Escalation.** While DO_CRIT is active, DO_LOW messages are held back. When oxygen recovers past the critical limit but is still low, the farmer gets one "oxygen falling" message instead of "back to normal". If the value jumps straight back to normal, only one "back to normal" message is sent.
 * **Pause.** `PAUSE 6` holds back warnings for 6 hours, for example during harvest. **Critical alerts are never paused.**

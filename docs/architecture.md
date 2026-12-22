@@ -43,7 +43,7 @@ The station sleeps almost all the time. Each wake-up it:
 1. switches the probe supply on, waits 3 s, and takes 7 samples of each fitted probe (medians remove spikes);
 2. applies calibrations: temperature-compensated oxygen saturation (Benson and Krause, APHA 4500-O, corrected for altitude) and Nernst-compensated pH;
 3. runs the ShireAlert rules (confirmation counts, hysteresis, repeats, escalation from DO_LOW to DO_CRIT);
-4. appends the reading to a flash queue (LittleFS, about a month of data);
+4. appends the reading to a flash queue (LittleFS, about a week of data);
 5. switches the modem on **only** if there is an alert to send or an upload is due (every 4 samples by default). It then sends SMS, reads incoming SMS commands, uploads queued readings, and switches the modem off;
 6. sleeps for 15 minutes, or 5 minutes while any alert is active.
 

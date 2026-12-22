@@ -183,7 +183,8 @@ bool upload_queue() {
 
 void sleep_until_next_sample() {
   bool alarm = false;
-  for (const AlertState& a : rtc.engine.alerts) alarm = alarm || a.active;
+  // Sample fast while an alert is active or a breach is waiting for its confirming reading.
+  for (const AlertState& a : rtc.engine.alerts) alarm = alarm || a.active || a.streak > 0;
   const uint32_t minutes = alarm ? cfg.alarm_sample_minutes : cfg.sample_minutes;
   const uint32_t sleep_s = (minutes ? minutes : 15) * 60u;
   rtc.clock_s = now_s() + sleep_s;

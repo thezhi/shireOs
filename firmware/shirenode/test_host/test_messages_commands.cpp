@@ -27,7 +27,7 @@ SHIRE_TEST(alert_sms_in_english_and_chichewa) {
   AlertEvent e{EVT_RAISED, ALERT_DO_CRIT, METRIC_DO, 2.53f, SEV_CRITICAL};
   char sms[200];
   format_event(sms, sizeof(sms), e, "Mwanza Pond 3", LANG_EN);
-  CHECK_STR(sms, "ShireAlert Mwanza Pond 3: oxygen very low (2.5 mg/L). Stop feeding now, add fresh water or aerate, and check the fish.");
+  CHECK_STR(sms, "ShireAlert Mwanza Pond 3: oxygen very low (2.5 mg/L). Stop feeding, aerate or add fresh water. After dark wait for first light.");
   format_event(sms, sizeof(sms), e, "Mwanza Pond 3", LANG_NY);
   CHECK_CONTAINS(sms, "mpweya m'madzi watsika kwambiri (2.5 mg/L)");
 }
@@ -226,5 +226,5 @@ SHIRE_TEST(batch_json) {
   const char* objs[] = {"{\"seq\":1}", "{\"seq\":2}"};
   char json[200];
   CHECK(encode_batch(json, sizeof(json), "SE-N1-0007", objs, 2) > 0);
-  CHECK_STR(json, "{\"v\":1,\"device\":\"SE-N1-0007\",\"fw\":\"0.1.0\",\"readings\":[{\"seq\":1},{\"seq\":2}]}");
+  CHECK_STR(json, "{\"v\":1,\"device\":\"SE-N1-0007\",\"fw\":\"0.1.1\",\"readings\":[{\"seq\":1},{\"seq\":2}]}");
 }

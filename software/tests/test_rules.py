@@ -12,9 +12,10 @@ def setup():
     return AlertEngine(), EngineState()
 
 
-def test_critical_oxygen_alerts_at_once():
+def test_critical_oxygen_needs_two_readings():
     e, s = setup()
-    ev = feed(e, s, 0, 2.5)
+    assert feed(e, s, 0, 2.5) == []  # one low reading could be a probe glitch
+    ev = feed(e, s, 300, 2.5)
     assert [(x.type, x.code) for x in ev] == [(RAISED, "DO_CRIT")]
     assert ev[0].severity == "critical"
 
@@ -37,8 +38,9 @@ def test_downgrade_then_clear():
 def test_repeat_every_30_minutes_while_critical():
     e, s = setup()
     feed(e, s, 0, 2.5)
-    assert feed(e, s, 300, 2.4) == []
-    assert [(x.type, x.code) for x in feed(e, s, 1800, 2.3)] == [(REPEAT, "DO_CRIT")]
+    assert [x.code for x in feed(e, s, 300, 2.4)] == ["DO_CRIT"]
+    assert feed(e, s, 600, 2.4) == []
+    assert [(x.type, x.code) for x in feed(e, s, 2100, 2.3)] == [(REPEAT, "DO_CRIT")]
 
 
 def test_pause_keeps_critical_alerts():
@@ -46,7 +48,8 @@ def test_pause_keeps_critical_alerts():
     s.muted_until_s = 7200
     feed(e, s, 0, 3.8)
     assert feed(e, s, 10, 3.8) == []
-    assert [x.code for x in feed(e, s, 300, 2.0)] == ["DO_CRIT"]
+    assert feed(e, s, 300, 2.0) == []
+    assert [x.code for x in feed(e, s, 600, 2.0)] == ["DO_CRIT"]
 
 
 def test_fault_once_and_site_limits():
@@ -64,6 +67,7 @@ def test_fault_once_and_site_limits():
 def test_state_round_trip():
     e, s = setup()
     feed(e, s, 0, 2.5)
+    feed(e, s, 300, 2.5)
     s2 = EngineState.from_dict(s.to_dict())
-    assert s2.active_codes() == ["DO_CRIT"]
-    assert feed(e, s2, 1800, 2.5)[0].type == REPEAT
+    assert s2.active_codes() == ["DO_CRIT", "DO_LOW"]
+    assert feed(e, s2, 2100, 2.5)[0].type == REPEAT

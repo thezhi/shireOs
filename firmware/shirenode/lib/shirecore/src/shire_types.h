@@ -9,7 +9,7 @@
 
 namespace shire {
 
-constexpr const char* kFirmwareVersion = "0.1.0";
+constexpr const char* kFirmwareVersion = "0.1.1";
 
 // A value the hardware layer writes when a probe is wired but fails
 // (for example a disconnected DS18B20). It is outside every metric range,

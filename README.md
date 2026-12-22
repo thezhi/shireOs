@@ -20,7 +20,7 @@ Every product is named *Shire* plus what it does. The name comes from the Shire 
 | **ShireBot** | Checks your cages without a diver | Tethered inspection ROV running ArduSub | SE-B1 |
 | **ShireCam** | Clear pictures in low light | Low-light camera and lights on ShireBot | SE-C1 |
 | **ShireTether** | 50 m reach from shore or boat | Tether and topside link | SE-T1 |
-| **ShireOS** | One open software for every Shire device | This repository | 0.1.0 |
+| **ShireOS** | One open software for every Shire device | This repository | 0.1.1 |
 | **ShireAlert** | Plain alerts in Chichewa and English | SMS alert rules and gateways | service |
 | **ShireView** | Your farm's data on any phone or PC | Web dashboard, API, CSV export | service |
 | **ShireCare** | Trained technicians who install, check and repair | Service run by trained technicians | service |

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shireos"
-version = "0.1.0"
+version = "0.1.1"
 description = "ShireOS software for ShireEye fish-farm monitoring: ShireAlert, ShireView and the ShireBot topside."
 readme = "README.md"
 license = {text = "Apache-2.0"}

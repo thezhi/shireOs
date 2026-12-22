@@ -24,8 +24,8 @@ def test_every_template_fits_one_gsm7_sms(lang):
 def test_event_text_matches_firmware():
     e = Event(RAISED, "DO_CRIT", "do_mgl", 2.53, "critical")
     assert format_event(e, "Mwanza Pond 3") == (
-        "ShireAlert Mwanza Pond 3: oxygen very low (2.5 mg/L). Stop feeding now, add fresh water or aerate, "
-        "and check the fish."
+        "ShireAlert Mwanza Pond 3: oxygen very low (2.5 mg/L). Stop feeding, aerate or add fresh water. "
+        "After dark wait for first light."
     )
     assert (
         format_event(Event(CLEARED, "PH_HIGH", "ph", 7.24, "warning"), "Lakeside Cage 1")

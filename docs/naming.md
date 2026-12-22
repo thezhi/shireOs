@@ -17,7 +17,7 @@ Every ShireEye product is named **Shire + what it does**. The name comes from th
 | ShireBot | Checks your cages without a diver | Tethered inspection ROV built from open ROV parts | SE-B1 |
 | ShireCam | Clear pictures in low light | Low-light camera and lights on ShireBot | SE-C1 |
 | ShireTether | 50 m reach from shore or boat | 50 m tether and topside link to a laptop or phone | SE-T1 |
-| ShireOS | One open software for every Shire device | Open firmware for ShireNode and control software for ShireBot | ShireOS 0.1.0 |
+| ShireOS | One open software for every Shire device | Open firmware for ShireNode and control software for ShireBot | ShireOS 0.1.1 |
 | ShireAlert | Plain alerts in Chichewa and English | SMS alert service with limits each farmer agrees | Service |
 | ShireView | Your farm's data on any phone or PC | Web dashboard and data export for farmers, researchers and extension officers | Service |
 | ShireCare | Trained technicians who install, check and repair | Installation, calibration, spot-check and repair service | Service |

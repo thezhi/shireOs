@@ -33,8 +33,10 @@ SHIRE_TEST(normal_water_raises_nothing) {
   CHECK(!is_active(b.state, ALERT_DO_LOW));
 }
 
-SHIRE_TEST(critical_oxygen_alerts_on_first_reading) {
+SHIRE_TEST(critical_oxygen_needs_two_readings) {
   Bench b;
+  CHECK(b.feed(2.5f) == 0);  // one low reading could be a probe glitch
+  b.now += 300;
   const size_t n = b.feed(2.5f);
   CHECK(n == 1);
   CHECK(b.events[0].type == EVT_RAISED);
@@ -62,9 +64,9 @@ SHIRE_TEST(critical_mutes_low_and_repeats_every_30_minutes) {
   Bench b;
   b.feed(2.5f);
   b.now += 300;
-  CHECK(b.feed(2.4f) == 0);  // DO_LOW goes active but is muted by DO_CRIT
+  CHECK(b.feed(2.4f) == 1);  // DO_CRIT raised on the second reading; DO_LOW is muted by it
   CHECK(is_active(b.state, ALERT_DO_LOW));
-  b.now = 1800;
+  b.now = 300 + 1800;
   const size_t n = b.feed(2.3f);
   CHECK(n == 1);
   CHECK(b.events[0].type == EVT_REPEAT);
@@ -109,6 +111,8 @@ SHIRE_TEST(pause_silences_warnings_but_not_critical) {
   b.feed(3.8f);
   CHECK(b.feed(3.8f) == 0);  // DO_LOW raised silently
   CHECK(is_active(b.state, ALERT_DO_LOW));
+  b.now += 300;
+  b.feed(2.0f);
   b.now += 300;
   const size_t n = b.feed(2.0f);
   CHECK(n == 1);

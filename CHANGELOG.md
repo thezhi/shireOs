@@ -2,6 +2,13 @@
 
 All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-22
+
+### Changed
+- Critical oxygen (DO_CRIT) now needs 2 readings in a row, so one probe glitch does not send farmers to the water. The station samples every 5 minutes while a breach waits for its confirming reading, so the delay stays at about 5 minutes.
+- The critical oxygen SMS is safe at any hour: after dark it tells farmers to wait for first light (English; Chichewa draft to be reviewed).
+- Docs: offline storage is about a week, parts are mostly imported, spares guidance, NOTICE names Qubix Limited (trading as Qubix Robotics).
+
 ## [0.1.0] - 2026-12-21
 
 First public version.

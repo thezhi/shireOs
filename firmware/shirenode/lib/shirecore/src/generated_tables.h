@@ -90,7 +90,7 @@ static const MetricInfo kMetrics[METRIC_COUNT] = {
 };
 
 static const RuleDef kRules[ALERT_COUNT] = {
-  {ALERT_DO_CRIT, "DO_CRIT", METRIC_DO, OP_LT, 3.0f, 0.5f, 1, SEV_CRITICAL, 30, ALERT_DO_LOW},
+  {ALERT_DO_CRIT, "DO_CRIT", METRIC_DO, OP_LT, 3.0f, 0.5f, 2, SEV_CRITICAL, 30, ALERT_DO_LOW},
   {ALERT_DO_LOW, "DO_LOW", METRIC_DO, OP_LT, 4.0f, 0.5f, 2, SEV_WARNING, 240, ALERT_NONE},
   {ALERT_TEMP_HIGH, "TEMP_HIGH", METRIC_TEMP, OP_GT, 32.0f, 1.0f, 2, SEV_WARNING, 240, ALERT_NONE},
   {ALERT_TEMP_LOW, "TEMP_LOW", METRIC_TEMP, OP_LT, 20.0f, 1.0f, 3, SEV_WARNING, 720, ALERT_NONE},
@@ -105,7 +105,7 @@ static const char* const kLangNames[LANG_COUNT] = {"EN", "NY"};
 
 static const char* const kMessages[LANG_COUNT][MSG_COUNT] = {
   {
-    "ShireAlert {site}: oxygen very low ({value} mg/L). Stop feeding now, add fresh water or aerate, and check the fish.",
+    "ShireAlert {site}: oxygen very low ({value} mg/L). Stop feeding, aerate or add fresh water. After dark wait for first light.",
     "ShireAlert {site}: oxygen falling ({value} mg/L). Feed less today and watch the fish at dawn.",
     "ShireAlert {site}: water hot ({value} C). Feed less and add fresh water if you can.",
     "ShireAlert {site}: water cold ({value} C). Fish eat less, so reduce feed.",
@@ -118,7 +118,7 @@ static const char* const kMessages[LANG_COUNT][MSG_COUNT] = {
     "ShireAlert {site}: {label} back to normal ({value} {unit}).",
   },
   {
-    "ShireAlert {site}: mpweya m'madzi watsika kwambiri ({value} mg/L). Lekani kudyetsa, onjezani madzi abwino, yang'anani nsomba.",
+    "ShireAlert {site}: mpweya m'madzi watsika kwambiri ({value} mg/L). Lekani kudyetsa, onjezani madzi. Usiku dikirani m'bandakucha.",
     "ShireAlert {site}: mpweya m'madzi ukutsika ({value} mg/L). Chepetsani chakudya lero, yang'anani nsomba m'mawa.",
     "ShireAlert {site}: madzi ndi otentha ({value} C). Chepetsani chakudya, onjezani madzi abwino.",
     "ShireAlert {site}: madzi ndi ozizira ({value} C). Nsomba zimadya pang'ono, chepetsani chakudya.",
